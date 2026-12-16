@@ -94,7 +94,7 @@ export default function Nav() {
         </div>
       </div>
       {open && (
-        <div id="mobile-menu" className="menu-in max-h-[calc(100dvh-6.5rem)] overflow-y-auto pr-3 md:hidden">
+        <div id="mobile-menu" className="menu-in max-h-[calc(100dvh-6.5rem)] -ml-2 overflow-y-auto pr-1 md:hidden">
           <div className="mt-1.5 flex flex-col gap-1 border-t border-ln pt-3">
             {tabs.map(({ label, href, Icon }) => (
               <Link
@@ -102,7 +102,7 @@ export default function Nav() {
                 href={href}
                 onClick={() => setOpenOn(null)}
                 aria-current={path === href ? "page" : undefined}
-                className={`-ml-2 flex min-h-12 items-center gap-3 rounded-2xl px-4 font-medium transition ${path === href ? "bg-btn text-on" : "active:bg-s2"}`}
+                className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 font-medium transition ${path === href ? "bg-btn text-on" : "active:bg-s2"}`}
               >
                 <Icon aria-hidden="true" size={20} />
                 {label}
@@ -110,7 +110,7 @@ export default function Nav() {
             ))}
           </div>
           <div className="mt-3 flex flex-col gap-1 border-t border-ln pb-2 pt-3">
-            <a href={resumeHref} download onClick={() => setOpenOn(null)} className="-ml-2 flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-ln bg-s2 font-semibold">
+            <a href={resumeHref} download onClick={() => setOpenOn(null)} className="flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-ln bg-s2 font-semibold">
               <Download aria-hidden="true" size={18} /> Download resume
             </a>
             <div className="flex justify-around text-sm text-mu">
