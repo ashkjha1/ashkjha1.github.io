@@ -1,33 +1,51 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import Nav from "./components/Nav";
+import { links } from "./data";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ashish Kumar Jha | Portfolio",
-  description: "Data Science, RAG, and AI Engineer",
+  metadataBase: new URL("https://ashkjha1.github.io"),
+  title: {
+    default: "Ashish Kumar Jha | AI Engineer",
+    template: "%s | Ashish Kumar Jha",
+  },
+  description:
+    "AI Engineer building production GenAI, agentic AI and RAG systems. Based in New Delhi, India.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="font-sans">
+        <div className="mx-auto flex min-h-screen max-w-[1200px] flex-col gap-16 px-5 pb-10 pt-6 md:gap-[72px]">
+          <Nav />
+          <main className="flex flex-1 flex-col gap-[72px]">{children}</main>
+          <footer className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-mu">
+            <span>© {new Date().getFullYear()} Ashish Kumar Jha</span>
+            <div className="flex gap-5">
+              {links.map((l) => (
+                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-ac">
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </footer>
+        </div>
+      </body>
     </html>
   );
 }
