@@ -14,11 +14,11 @@ export default function ContactPage() {
         Based in New Delhi. Open to remote roles, relocation within India, and relocation abroad with visa sponsorship
         from the employer.
       </p>
-      <div className="flex flex-wrap gap-3">
-        <a href={`mailto:${email}`} className="flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-[#2a1065]">
+      <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+        <a href={`mailto:${email}`} className="flex min-h-12 items-center justify-center rounded-full bg-white px-6 font-semibold text-[#2a1065] transition motion-safe:active:scale-[0.98]">
           Email me
         </a>
-        <a href={linkedin} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center rounded-full border border-white px-6 font-semibold">
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center rounded-full border border-white px-6 font-semibold transition motion-safe:active:scale-[0.98]">
           Connect on LinkedIn
         </a>
       </div>

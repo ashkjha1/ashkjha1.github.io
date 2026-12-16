@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { projects } from "../data";
+import MobileDisclosure from "../components/MobileDisclosure";
 
 export const metadata: Metadata = { title: "Projects" };
 
@@ -18,7 +19,9 @@ export default function ProjectsPage() {
             </ul>
             <div className="font-mono text-xs text-ac">{p.stack}</div>
           </div>
-          <ol aria-label={`${p.title} architecture`} className="flex min-w-0 flex-[1_1_min(300px,100%)] flex-col justify-center rounded-[20px] border border-ln bg-bg p-6 text-center font-mono text-[13px]">
+          <div className="flex min-w-0 flex-[1_1_min(300px,100%)] flex-col justify-center gap-3">
+          <MobileDisclosure show="View architecture" hide="Hide architecture">
+          <ol aria-label={`${p.title} architecture`} className="flex flex-col rounded-[20px] border border-ln bg-bg p-4 text-center font-mono text-[13px] md:p-6">
             {p.flow.map((step, i) => (
               <li key={step}>
                 {i > 0 && <div aria-hidden="true" className="py-2 text-ac">↓</div>}
@@ -26,6 +29,8 @@ export default function ProjectsPage() {
               </li>
             ))}
           </ol>
+          </MobileDisclosure>
+          </div>
         </article>
       ))}
     </section>

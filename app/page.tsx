@@ -17,11 +17,11 @@ export default function Home() {
             I&apos;m Ashish Kumar Jha. 5+ years across data engineering, automation and AI. I take systems from
             feasibility to deployment: self-hosted LLMs, RAG, agentic workflows and image-generation pipelines on GCP.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/projects" className="flex min-h-12 items-center gap-2.5 rounded-full bg-btn px-6 font-semibold text-on">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/projects" className="flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-btn px-6 font-semibold text-on transition motion-safe:active:scale-[0.98]">
               See my work <span aria-hidden="true">→</span>
             </Link>
-            <a href={resumeHref} download className="flex min-h-12 items-center gap-2.5 rounded-full border border-ln bg-s1 px-6 font-semibold hover:text-ac">
+            <a href={resumeHref} download className="flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-ln bg-s1 px-6 font-semibold transition hover:text-ac motion-safe:active:scale-[0.98]">
               <span aria-hidden="true">↓</span> Download resume
             </a>
           </div>
@@ -51,10 +51,10 @@ export default function Home() {
       </section>
       <section aria-labelledby="impact" className="flex flex-col gap-7">
         <h2 id="impact" className="font-display text-[34px] font-semibold leading-tight">Impact at work</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {impact.map((s) => (
-            <div key={s.title} className="rounded-[20px] bg-s1 p-6 transition duration-300 hover:bg-s2 motion-safe:hover:-translate-y-[3px]">
-              <div className="font-display text-5xl font-semibold text-ac">{s.value}</div>
+            <div key={s.title} className="min-w-0 rounded-[20px] bg-s1 p-4 transition duration-300 hover:bg-s2 active:bg-s2 motion-safe:hover:-translate-y-[3px] motion-safe:active:scale-[0.98] sm:p-6">
+              <div className="font-display text-4xl font-semibold text-ac sm:text-5xl">{s.value}</div>
               <div className="mt-2.5 font-semibold">{s.title}</div>
               <div className="text-sm text-mu">{s.detail}</div>
             </div>

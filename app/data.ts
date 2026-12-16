@@ -18,10 +18,10 @@ export const profile = [
 ];
 
 export const impact = [
-  { value: "~70%", title: "Faster reviews", detail: "AI review tool took turnaround from about 2 min to 30–40 s. Concentrix." },
-  { value: "20%", title: "Less manual intervention", detail: "Production agentic AI apps and grounded RAG systems. Concentrix." },
-  { value: "30%", title: "Faster research and analysis", detail: "Looker and Power BI dashboards. Concentrix." },
-  { value: "25%", title: "Higher client satisfaction", detail: "TBA system configuration and enhancements. Wipro." },
+  { value: "~70%", title: "Faster reviews", detail: "AI review tool took turnaround from about 2 min to 30–40 s." },
+  { value: "20%", title: "Less manual intervention", detail: "Production agentic AI apps and grounded RAG systems." },
+  { value: "30%", title: "Faster research and analysis", detail: "Looker and Power BI dashboards." },
+  { value: "25%", title: "Higher client satisfaction", detail: "TBA system configuration and enhancements." },
 ];
 
 export const projects = [
@@ -82,12 +82,12 @@ export const experience = [
 ];
 
 export const skills = [
-  { title: "GenAI / LLM", items: "vLLM · Hugging Face Diffusers · Qwen · Llama · Mistral · Flux · ComfyUI · LangChain · LlamaIndex · RAGAS · Vertex AI Vector Search · Prompt Engineering · Agentic Workflows" },
-  { title: "Languages", items: "Python · SQL · JavaScript · Node.js · SAS · HTML" },
-  { title: "Frameworks and libraries", items: "FastAPI · Flask · Pandas · Matplotlib · SciPy · Scikit-Learn · Selenium" },
-  { title: "Cloud and DevOps", items: "GCP (Compute Engine GPU, Cloud Run, Vertex AI) · AWS · Docker · Git · Jira" },
-  { title: "Databases and data", items: "MySQL · PostgreSQL · MongoDB · Hadoop · PySpark · Kafka · Airflow · Looker · Power BI" },
-  { title: "Concepts and tools", items: "RAG · LLMOps · ETL · SDLC · STLC · Agile · OOP · Data Structures and Algorithms · Machine Learning · IBM Mainframe · BlueZone" },
+  { title: "GenAI / LLM", short: "GenAI", items: ["vLLM", "Hugging Face Diffusers", "Qwen", "Llama", "Mistral", "Flux", "ComfyUI", "LangChain", "LlamaIndex", "RAGAS", "Vertex AI Vector Search", "Prompt Engineering", "Agentic Workflows"] },
+  { title: "Languages", short: "Languages", items: ["Python", "SQL", "JavaScript", "Node.js", "SAS", "HTML"] },
+  { title: "Frameworks and libraries", short: "Frameworks", items: ["FastAPI", "Flask", "Pandas", "Matplotlib", "SciPy", "Scikit-Learn", "Selenium"] },
+  { title: "Cloud and DevOps", short: "Cloud", items: ["GCP", "Compute Engine GPU", "Cloud Run", "Vertex AI", "AWS", "Docker", "Git", "Jira"] },
+  { title: "Databases and data", short: "Data", items: ["MySQL", "PostgreSQL", "MongoDB", "Hadoop", "PySpark", "Kafka", "Airflow", "Looker", "Power BI"] },
+  { title: "Concepts and tools", short: "Concepts", items: ["RAG", "LLMOps", "ETL", "SDLC", "STLC", "Agile", "OOP", "Data Structures and Algorithms", "Machine Learning", "IBM Mainframe", "BlueZone"] },
 ];
 
 export const certifications = [
