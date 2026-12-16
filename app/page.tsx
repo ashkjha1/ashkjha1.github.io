@@ -1,77 +1,66 @@
-export default function MaintenancePage() {
+import Link from "next/link";
+import { email, impact, links, profile, resumeHref } from "./data";
+
+export default function Home() {
   return (
-    <div style={{
-      backgroundColor: '#121212', // Dark Gray background
-      color: '#e0e0e0', // Light gray text
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      height: '100vh',
-      margin: 0,
-      padding: '20px',
-      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
-    }}>
-      <div style={{
-        textAlign: 'center',
-        backgroundColor: '#1c1c1c', // Slightly lighter gray for the card
-        padding: '3rem',
-        borderRadius: '1.5rem',
-        boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)',
-        border: '1px solid #2d2d2d', // Subtle border to define the card in dark mode
-        maxWidth: '440px',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center'
-      }}>
-        {/* Centered SVG */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          marginBottom: '1.5rem'
-        }}>
-          <svg 
-            width="80" 
-            height="80" 
-            viewBox="0 0 24 24" 
-            fill="none" 
-            stroke="#ffffff" // White stroke for max contrast on gray
-            strokeWidth="1.2" 
-            strokeLinecap="round" 
-            strokeLinejoin="round"
-          >
-            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-          </svg>
+    <>
+      <section className="flex flex-wrap items-center gap-12 md:pt-4">
+        <div className="flex min-w-0 flex-[999_1_min(520px,100%)] flex-col gap-7">
+          <div className="flex items-center gap-2.5 self-start rounded-full border border-ln bg-s1 px-4 py-1.5 text-[13px] font-medium">
+            <span className="size-2 shrink-0 rounded-full bg-live" />
+            Open to new roles · India, remote or abroad
+          </div>
+          <h1 className="font-display text-[clamp(38px,6.4vw,72px)] font-semibold leading-[1.02] tracking-tight">
+            AI Engineer shipping <span className="text-ac">GenAI and agents</span> to production.
+          </h1>
+          <p className="max-w-[600px] text-lg text-mu">
+            I&apos;m Ashish Kumar Jha. 5+ years across data engineering, automation and AI. I take systems from
+            feasibility to deployment: self-hosted LLMs, RAG, agentic workflows and image-generation pipelines on GCP.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/projects" className="flex min-h-12 items-center gap-2.5 rounded-full bg-btn px-6 font-semibold text-on">
+              See my work <span aria-hidden="true">→</span>
+            </Link>
+            <a href={resumeHref} download className="flex min-h-12 items-center gap-2.5 rounded-full border border-ln bg-s1 px-6 font-semibold hover:text-ac">
+              <span aria-hidden="true">↓</span> Download resume
+            </a>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-mu">
+            {links.map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-ac">
+                {l.label}
+              </a>
+            ))}
+            <a href={`mailto:${email}`} className="flex min-h-11 items-center hover:text-ac">{email}</a>
+          </div>
         </div>
-
-        <h1 style={{ 
-          fontSize: '1.875rem', 
-          fontWeight: '700', 
-          marginBottom: '1rem',
-          letterSpacing: '-0.025em',
-          color: '#ffffff'
-        }}>
-          Under Maintenance
-        </h1>
-        
-        <p style={{ 
-          color: '#a0a0a0', // Muted gray for description
-          lineHeight: '1.625',
-          fontSize: '1.125rem',
-          margin: 0
-        }}>
-          I am currently updating <strong>ashkjha1.github.io</strong>. 
-          The new experience is coming soon.
-        </p>
-
-        <div style={{ 
-          marginTop: '2rem',
-          height: '1px',
-          width: '80px',
-          backgroundColor: '#444444', // Dark gray divider
-          borderRadius: '1px'
-        }} />
-      </div>
-    </div>
+        <div className="flex min-w-0 flex-[1_1_min(320px,100%)] flex-col gap-[18px] rounded-3xl border border-ln bg-s1 p-6 font-mono text-[13px]">
+          <div className="flex justify-between text-mu">
+            <span>profile.yaml</span>
+            <span className="text-ac">current</span>
+          </div>
+          <dl className="flex flex-col gap-3.5">
+            {profile.map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-mu">{k}</dt>
+                <dd className="whitespace-pre-line">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="impact" className="flex flex-col gap-7">
+        <h2 id="impact" className="font-display text-[34px] font-semibold leading-tight">Impact at work</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {impact.map((s) => (
+            <div key={s.title} className="rounded-[20px] bg-s1 p-6 transition duration-300 hover:bg-s2 motion-safe:hover:-translate-y-[3px]">
+              <div className="font-display text-5xl font-semibold text-ac">{s.value}</div>
+              <div className="mt-2.5 font-semibold">{s.title}</div>
+              <div className="text-sm text-mu">{s.detail}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
