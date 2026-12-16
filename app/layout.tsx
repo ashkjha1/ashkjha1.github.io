@@ -16,6 +16,15 @@ export const metadata: Metadata = {
   },
   description:
     "AI Engineer building production GenAI, agentic AI and RAG systems. Based in New Delhi, India.",
+  openGraph: {
+    type: "website",
+    siteName: "Ashish Kumar Jha",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@ash0x08",
+  },
 };
 
 const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
