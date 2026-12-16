@@ -1,53 +1,66 @@
-<div align="center">
+# `>_` Ashish Kumar Jha — Portfolio
 
-# 🛠️ Under Maintenance
+Source code for my portfolio website: **[ashkjha1.github.io](https://ashkjha1.github.io)**
 
-### [ashkjha1.github.io](https://ashkjha1.github.io)
+## Pages
 
-**Status:** Currently undergoing a major update.
+| Page | Route | Source |
+| --- | --- | --- |
+| Home | [`/`](https://ashkjha1.github.io/) | `app/page.tsx` |
+| Projects | [`/projects`](https://ashkjha1.github.io/projects) | `app/projects/page.tsx` |
+| About | [`/about`](https://ashkjha1.github.io/about) | `app/about/page.tsx` |
+| Skills | [`/skills`](https://ashkjha1.github.io/skills) | `app/skills/page.tsx` |
+| Contact | [`/contact`](https://ashkjha1.github.io/contact) | `app/contact/page.tsx` |
 
----
+## Tech stack
 
-I'm currently working on building a new experience. 
-The repository and the site are being updated with a fresh stack and design.
+- [Next.js 16](https://nextjs.org) (App Router, static export)
+- [React 19](https://react.dev) and [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS v4](https://tailwindcss.com), with dark and light themes
+- [GitHub Pages](https://pages.github.com), deployed with GitHub Actions
 
-Stay tuned—something cool is coming soon.
+## Running locally
 
-![GitHub Pages Deployment](https://img.shields.io/badge/Status-In%20Progress-blue?style=for-the-badge&logo=github)
-
-</div>
-
-## Getting Started
-
-First, run the development server:
+Requires Node.js and [pnpm](https://pnpm.io) 11.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+pnpm dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Then open [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Other commands:
 
-## Learn More
+- `pnpm lint` runs ESLint
+- `pnpm build` writes the static site to `out/`
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/
+├── components/Nav.tsx   # Navigation and theme toggle
+├── data.ts              # Portfolio content and links
+├── globals.css          # Theme colors and global styles
+├── layout.tsx           # Fonts, shared layout, footer
+└── <route>/page.tsx     # One folder per page
+public/                  # Static files, including the downloadable resume
+.github/workflows/       # GitHub Pages deployment
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Updating the site
 
-## Deploy on Vercel
+- **Content and links:** start in `app/data.ts`; page-specific text is in each `page.tsx`.
+- **Colors:** edit the CSS variables in `app/globals.css`.
+- **Resume:** replace `public/Ashish_Kumar_Jha_AI_Engg_Resume.pdf`. Everything in `public/` is published, so use a copy without private details.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes it to GitHub Pages.
+
+## License
+
+[MIT](LICENSE)

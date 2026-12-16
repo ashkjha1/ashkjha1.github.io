@@ -45,3 +45,8 @@ next-env.d.ts
 
 # private resume (includes phone number)
 /resume/
+
+# local AI assistant files
+/AGENTS.md
+/CLAUDE.md
+/.claude/
