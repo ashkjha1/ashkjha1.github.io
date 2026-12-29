@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import SkillsExplorer from "../components/SkillsExplorer";
+import Forward from "../components/Forward";
 
-export const metadata: Metadata = { title: "Skills" };
+export const metadata: Metadata = { title: "Skills", robots: { index: false }, alternates: { canonical: "/" } };
 
 export default function SkillsPage() {
-  return (
-    <section className="flex flex-col gap-7">
-      <h1 className="font-display text-[34px] font-semibold leading-tight">Skills</h1>
-      <SkillsExplorer />
-    </section>
-  );
+  return <Forward to="/#skills" name="Skills" />;
 }

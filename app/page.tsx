@@ -1,66 +1,141 @@
-import Link from "next/link";
-import { email, impact, links, profile, resumeHref } from "./data";
+import { Yuji_Syuku, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Brush, Scene } from "./components/ink/Brush";
+import CareerPath from "./components/ink/CareerPath";
+import InkHero from "./components/ink/InkHero";
+import InkImage from "./components/ink/InkImage";
+import InkSkills from "./components/ink/InkSkills";
+import ProjectSteps from "./components/ink/ProjectSteps";
+import { email, impact, links, projects, resumeHref } from "./data";
+import { marker } from "./fonts";
+import "./ink.css";
+
+const kanji = Yuji_Syuku({ variable: "--font-kanji", weight: "400", subsets: ["latin"], preload: false });
+const gothic = Zen_Kaku_Gothic_New({ variable: "--font-gothic", weight: ["400", "700"], subsets: ["latin"] });
+
+// Clickable walkthroughs, in the same order as the projects in data.ts.
+const steps = [
+  [
+    ["Request", "A request arrives from the frontend."],
+    ["API gateway", "An async Node.js gateway handles rate limits and token usage."],
+    ["Agents", "LangChain agents split the work between them."],
+    ["Retrieval", "LlamaIndex and Vertex AI Vector Search. Semantic chunking and query transformation reduced hallucinations by 30%."],
+    ["Answer", "A grounded answer, with relevancy monitored by RAGAS. Saves stakeholders over 15 hours of research a week."],
+  ],
+  [
+    ["Sign in", "Access is protected by Identity-Aware Proxy."],
+    ["Cloud Run", "Cloud Run is the only public entry."],
+    ["Private network", "Traffic reaches the GPU machine over Serverless VPC Access."],
+    ["GPU", "Bulk batches run on a dedicated NVIDIA L4, apart from text-model inference."],
+    ["Images", "ComfyUI with Flux and Qwen-Image produces the retouched photos."],
+  ],
+] as const;
+
+const button = "flex min-h-12 items-center border-2 px-4 text-base font-bold";
 
 export default function Home() {
   return (
-    <>
-      <section className="flex flex-wrap items-center gap-12 md:pt-4">
-        <div className="flex min-w-0 flex-[999_1_min(520px,100%)] flex-col gap-7">
-          <div className="flex items-center gap-2.5 self-start rounded-full border border-ln bg-s1 px-4 py-1.5 text-[13px] font-medium">
-            <span className="size-2 shrink-0 rounded-full bg-live" />
-            Open to new roles · India, remote or abroad
-          </div>
-          <h1 className="font-display text-[clamp(38px,6.4vw,72px)] font-semibold leading-[1.02] tracking-tight">
-            AI Engineer shipping <span className="text-ac">GenAI and agents</span> to production.
-          </h1>
-          <p className="max-w-[600px] text-lg text-mu">
-            I&apos;m Ashish Kumar Jha. 5+ years across data engineering, automation and AI. I take systems from
-            feasibility to deployment: self-hosted LLMs, RAG, agentic workflows and image-generation pipelines on GCP.
+    <div className={`ink ${marker.variable} ${kanji.variable} ${gothic.variable}`}>
+      <InkHero>
+        <p className="flex items-center gap-2.5 text-[15px] font-bold">
+          <span aria-hidden="true" className="size-2 rounded-full bg-[var(--ink-red)]" />
+          Open to new roles · India, remote or abroad
+        </p>
+        <h1 className="ink-brush ink-name">
+          Ashish
+          <br />
+          Kumar Jha
+        </h1>
+        <Brush width={340} />
+        <p className="ink-brush text-3xl">
+          Focus. Build. <span className="text-[var(--ink-red)]">Elevate.</span>
+        </p>
+        <div className="flex items-center gap-4">
+          <span aria-hidden="true" lang="ja" className="ink-mark whitespace-nowrap !text-[56px]">改善</span>
+          <p className="border-l-[3px] border-[var(--ink)] pl-4 leading-snug">
+            <strong className="ink-brush block text-[26px] font-normal">Kaizen</strong>
+            A little better, every day.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link href="/projects" className="flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-btn px-6 font-semibold text-on transition motion-safe:active:scale-[0.98]">
-              See my work <span aria-hidden="true">→</span>
-            </Link>
-            <a href={resumeHref} download className="flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-ln bg-s1 px-6 font-semibold transition hover:text-ac motion-safe:active:scale-[0.98]">
-              <span aria-hidden="true">↓</span> Download resume
-            </a>
-          </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-mu">
-            {links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-ac">
-                {l.label}
-              </a>
-            ))}
-            <a href={`mailto:${email}`} className="flex min-h-11 items-center hover:text-ac">{email}</a>
-          </div>
         </div>
-        <div className="flex min-w-0 flex-[1_1_min(320px,100%)] flex-col gap-[18px] rounded-3xl border border-ln bg-s1 p-6 font-mono text-[13px]">
-          <div className="flex justify-between text-mu">
-            <span>profile.yaml</span>
-            <span className="text-ac">current</span>
-          </div>
-          <dl className="flex flex-col gap-3.5">
-            {profile.map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-mu">{k}</dt>
-                <dd className="whitespace-pre-line">{v}</dd>
-              </div>
-            ))}
-          </dl>
+        <p className="text-2xl font-bold leading-snug">AI &amp; Data Solutions Engineer at Concentrix</p>
+        <p className="max-w-[46ch] text-[var(--ink-soft)]">
+          I build agentic AI and RAG systems, run open models on GPUs, and take them from a feasibility check to production.
+        </p>
+        <div className="flex flex-wrap gap-3.5">
+          <a href="#projects" className={`${button} border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]`}>See my work</a>
+          <a href={resumeHref} download className={`${button} border-[var(--ink-red)] text-[var(--ink-red)]`}>Download resume</a>
+          <a href="#contact" className={`${button} border-[var(--ink)]`}>Get in touch</a>
         </div>
-      </section>
-      <section aria-labelledby="impact" className="flex flex-col gap-7">
-        <h2 id="impact" className="font-display text-[34px] font-semibold leading-tight">Impact at work</h2>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {impact.map((s) => (
-            <div key={s.title} className="min-w-0 rounded-[20px] bg-s1 p-4 transition duration-300 hover:bg-s2 active:bg-s2 motion-safe:hover:-translate-y-[3px] motion-safe:active:scale-[0.98] sm:p-6">
-              <div className="font-display text-4xl font-semibold text-ac sm:text-5xl">{s.value}</div>
-              <div className="mt-2.5 font-semibold">{s.title}</div>
-              <div className="text-sm text-mu">{s.detail}</div>
+      </InkHero>
+
+      <section aria-label="Impact at work" className="ink-band">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8 px-6 py-11">
+          {impact.map((m) => (
+            <div key={m.title}>
+              <div className="ink-brush text-5xl text-[#ff7a68]">{m.value}</div>
+              <div className="font-bold">{m.title}</div>
+              <div className="text-[15px] text-[#c9c7d0]">{m.detail}</div>
             </div>
           ))}
         </div>
       </section>
-    </>
+
+      <section id="about" aria-label="Career path">
+        <Scene image="path" mark="道" title="The path so far" line="From circuits to data to AI systems." />
+        <div className="ink-body ink-two">
+          <CareerPath />
+        </div>
+      </section>
+
+      <section id="projects" aria-label="Projects">
+        <Scene image="work" mark="作" title="Things I built" line="Tap the steps to see how each one works." />
+        <div className="ink-body ink-two">
+          {projects.map((p, i) => (
+            <article key={p.title} className="flex flex-col gap-4 border-t-4 border-[var(--ink)] pt-5">
+              <h3 className="ink-brush text-[28px] leading-tight">{p.title}</h3>
+              {p.badge && <p className="text-[15px] font-bold text-[var(--ink-red)]">{p.badge}</p>}
+              <p>{p.summary}</p>
+              <ProjectSteps steps={steps[i]} />
+              <details>
+                <summary className="ink-more">More about this project</summary>
+                <ul className="flex list-disc flex-col gap-2 pl-5 pt-3">
+                  {p.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </details>
+              <p className="text-[15px] text-[var(--ink-soft)]">{p.stack}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="skills" aria-label="Skills">
+        <Scene image="skills" mark="技" title="What I work with" line="Pick a group to see the tools." />
+        <div className="ink-body flex flex-col gap-8">
+          <InkSkills />
+        </div>
+      </section>
+
+      <section id="contact" aria-label="Contact" className="ink-finale">
+        <InkImage name="talk" className="ink-bg" />
+        <div className="ink-over w-full !py-[72px]">
+          <div className="ink-rise flex max-w-[520px] flex-col items-start gap-5">
+            <div className="flex items-center gap-4">
+              <span aria-hidden="true" lang="ja" className="ink-mark">話</span>
+              <h2 className="ink-brush text-[40px]">Let&apos;s talk</h2>
+            </div>
+            <p>Based in New Delhi. Open to remote and international teams, to relocation within India, and abroad with visa sponsorship.</p>
+            <a href={`mailto:${email}`} className="break-all text-[28px] font-bold underline">{email}</a>
+            <div className="flex flex-wrap gap-6">
+              {links.map((l) => (
+                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center underline">
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

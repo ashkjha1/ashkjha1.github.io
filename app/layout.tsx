@@ -27,20 +27,21 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+const themeScript = `var t="light";try{if(localStorage.getItem("theme")==="dark")t="dark"}catch(e){}document.documentElement.dataset.theme=t`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans">
-        <div className="mx-auto flex min-h-screen max-w-[1200px] flex-col gap-16 px-5 pb-10 pt-6 md:gap-[72px]">
+        <div className="shell mx-auto flex min-h-screen max-w-[1200px] flex-col gap-16 px-5 pb-10 pt-6 md:gap-[72px]">
           <Nav />
           <main className="flex flex-1 flex-col gap-[72px]">{children}</main>
           <footer className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-mu">

@@ -21,7 +21,7 @@ export const impact = [
   { value: "~70%", title: "Faster reviews", detail: "AI review tool took turnaround from about 2 min to 30–40 s." },
   { value: "20%", title: "Less manual intervention", detail: "Production agentic AI apps and grounded RAG systems." },
   { value: "30%", title: "Faster research and analysis", detail: "Looker and Power BI dashboards." },
-  { value: "25%", title: "Higher client satisfaction", detail: "TBA system configuration and enhancements." },
+  { value: "25%", title: "Higher client satisfaction", detail: "System configuration, architecture building and enhancements." },
 ];
 
 export const projects = [
@@ -75,7 +75,7 @@ export const experience = [
     points: [
       "Built SAS ETL into DB2 on IBM Mainframe, including JCL jobs for ingestion, modeling and transformation",
       "Tested web apps and internal tools with automation including a Python (Selenium) tool, increasing efficiency by 30%",
-      "Configured and customized the TBA system, improving client satisfaction scores by 25% and reducing support inquiries by 30%",
+      "Configured and customized the system and built its architecture, improving client satisfaction scores by 25% and reducing support inquiries by 30%",
       "Worked with cross-functional teams in Jira agile, contributing to a 20% reduction in system downtime",
     ],
   },
@@ -98,3 +98,10 @@ export const certifications = [
   ["Introduction / Advanced SQL", "upGrad"],
   ["Design and Verification using Verilog (Intern)", "Entuple Technologies Pvt Ltd"],
 ];
+
+export const education = {
+  dates: "2017 – 2021",
+  name: "Electronics",
+  role: "B.Tech in Electronics and Communication, AKTU",
+  points: ["CGPA 8.14.", "Interned in design and verification using Verilog at Entuple Technologies."],
+};

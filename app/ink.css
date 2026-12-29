@@ -1,0 +1,106 @@
+/* Ink theme: paper by day, dark ink paper at night. The paper colours match the paintings. */
+:root:has(.ink),
+:root[data-theme="light"]:has(.ink) {
+  --paper: #f4f0e7; --ink: #161722; --ink-soft: #41424d; --ink-red: #b3261e;
+  --bg: var(--paper); --s1: var(--paper); --s2: #e8e2d4; --tx: var(--ink); --mu: var(--ink-soft);
+  --ac: var(--ink-red); --btn: var(--ink); --on: var(--paper); --ln: #cfc9bb; --live: var(--ink-red);
+  --band: #161722;
+  color-scheme: light;
+}
+:root[data-theme="dark"]:has(.ink) {
+  --paper: #1f2022; --ink: #ece6d8; --ink-soft: #c4c1b8; --ink-red: #ff6b57; --band: #121316;
+  --s2: #2d2e33; --ln: #46474d;
+  color-scheme: dark;
+}
+:root:not([data-theme="dark"]) img.ink-night,
+:root[data-theme="dark"] img.ink-day { display: none !important; }
+
+/* Let the home page run edge to edge inside the shared layout. */
+.shell:has(.ink) { max-width: none; padding: 0; gap: 0; }
+/* A flat header that is part of the page: see-through over the painting, paper once you scroll. */
+.shell:has(.ink) > nav { position: sticky; top: 0; z-index: 50; width: 100%; margin: 0; padding: 12px 5%; border: 0; border-radius: 0; box-shadow: none; background: linear-gradient(var(--paper) 35%, transparent); }
+.shell:has(.ink) > nav[data-scrolled="true"] { background: var(--paper); }
+.shell:has(.ink) .site-tab { text-shadow: 0 0 6px var(--paper), 0 0 12px var(--paper); }
+.shell:has(.ink) .logo-name { font: 400 24px var(--font-marker), cursive; }
+.shell:has(.ink) .logo-prompt, .logo-name { display: none; }
+.shell:has(.ink) .logo-name { display: inline; }
+.shell:has(.ink) .site-tab { border-radius: 0; background: transparent; color: var(--ink); font-size: 16px; }
+.shell:has(.ink) .site-tab:hover { color: var(--ink-red); }
+.shell:has(.ink) .site-tab[aria-current] { text-decoration: underline 3px var(--ink-red); text-underline-offset: 8px; }
+.shell:has(.ink) > main { gap: 0; }
+.shell:has(.ink) > footer { width: min(1160px, calc(100% - 40px)); margin: 0 auto; padding: 16px 0; }
+.shell:has(.ink) .theme-toggle { border-color: transparent; background: transparent; }
+.ink section[id] { scroll-margin-top: 80px; }
+.ink-more { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--ink-red); text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) { html:has(.ink) { scroll-behavior: smooth; } }
+
+.ink { container-type: inline-size; font: 400 18px/1.65 var(--font-gothic), sans-serif; }
+.ink-brush { font-family: var(--font-marker), cursive; }
+.ink-mark { font: 400 88px/1 var(--font-kanji), serif; color: var(--ink-red); }
+.ink-name { font-size: 80px; line-height: 1.08; }
+
+.ink-hero { position: relative; min-height: max(680px, 56.25cqw); margin-top: -68px; display: flex; align-items: center; overflow: hidden; }
+.ink-art { position: absolute; inset: 0; mask-image: linear-gradient(#000 78%, transparent); }
+.ink-art img { width: 100%; height: 100%; object-fit: cover; object-position: right top; transform-origin: 70% 40%; transform: var(--drift, none); transition: transform .5s ease-out; }
+.ink-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper) 0 26%, transparent 48%); }
+.ink-copy { position: relative; z-index: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 120px 5% 72px; }
+.ink-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: min(560px, 38cqw); }
+
+.ink-band { position: relative; margin-top: 48px; background: var(--band); color: #f4f0e7; }
+.ink-band > * { position: relative; }
+.ink-band::before { content: ""; position: absolute; inset: 0; background: url("/ink/path.webp") right center / cover; filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .22; }
+.ink-band::after { content: ""; position: absolute; left: 0; bottom: 100%; width: 100%; height: 48px; background: var(--band);
+  clip-path: polygon(0 62%, 6% 75%, 10% 38%, 15% 70%, 23% 58%, 28% 83%, 36% 46%, 41% 69%, 49% 79%, 55% 25%, 58% 67%, 67% 54%, 72% 88%, 78% 42%, 84% 71%, 92% 50%, 96% 75%, 100% 29%, 100% 100%, 0 100%); }
+
+.ink-scene { position: relative; height: max(460px, 42.9cqw); overflow: hidden; }
+.ink-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; mask-image: linear-gradient(transparent, #000 14%, #000 72%, transparent); }
+.ink-over { position: relative; height: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; }
+.ink-body { position: relative; max-width: 1200px; margin: -48px auto 0; padding: 0 24px 56px; }
+.ink-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.ink-finale { position: relative; min-height: max(640px, 56.25cqw); display: flex; align-items: center; overflow: hidden; }
+.ink-finale .ink-bg { mask-image: linear-gradient(transparent, #000 16%); }
+
+.ink-chip { min-height: 44px; padding: 8px 16px; border: 2px solid var(--ink); font-weight: 700; cursor: pointer; }
+.ink-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ink-stage { position: relative; padding: 18px 20px 18px 28px; text-align: left; cursor: pointer; }
+.ink-stage::before { content: ""; position: absolute; left: -11px; top: 28px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); }
+.ink-stage[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ink-stage[aria-pressed="true"]::before { background: var(--ink-red); }
+
+@container (max-width: 1180px) {
+  .ink-hero { display: block; min-height: 0; margin-top: 0; }
+  .ink-art { position: relative; height: max(540px, 56.25cqw); }
+  .ink-art img { object-position: 82% top; }
+  .ink-art::after { display: none; }
+  .ink-copy { margin-top: -8px; padding: 0 5% 48px; }
+  .ink-intro { max-width: 640px; }
+  .ink-finale { display: block; min-height: 0; }
+  .ink-finale .ink-bg { position: relative; display: block; height: max(320px, 44cqw); }
+}
+@container (max-width: 900px) {
+  .ink-scene { height: auto; }
+  .ink-scene .ink-bg { position: relative; display: block; height: 260px; object-position: 82% center; }
+  .ink-scene .ink-over { margin-top: -24px; }
+  .ink-body { margin-top: 24px; }
+  .ink-two { grid-template-columns: minmax(0, 1fr); }
+  .ink-name { font-size: 52px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink-art { animation: ink-wipe 1.6s ease-out; }
+  @supports (animation-timeline: view()) {
+    .ink-scene .ink-bg { animation: ink-drift linear both; animation-timeline: view(); }
+    .ink-rise { animation: ink-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .ink-art img { transition: none; } }
+@keyframes ink-wipe { from { clip-path: circle(0% at 75% 35%); } to { clip-path: circle(150% at 75% 35%); } }
+@keyframes ink-drift { from { transform: translateY(-6%) scale(1.12); } to { transform: translateY(6%) scale(1.02); } }
+@keyframes ink-rise { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+
+/* Skill logos sit on a red brush blot and turn red under the pointer. */
+.ink-icon { position: relative; display: grid; place-items: center; width: 64px; height: 64px; transition: color .2s, transform .2s; }
+.ink-icon::before { content: ""; position: absolute; inset: 2px; z-index: -1; border-radius: 46% 54% 40% 60% / 55% 42% 58% 45%; background: var(--ink-red); opacity: .12; }
+.group:hover .ink-icon { color: var(--ink-red); }
+@media (prefers-reduced-motion: no-preference) { .group:hover .ink-icon { transform: scale(1.12) rotate(-4deg); } }
+.ink-icon { isolation: isolate; }

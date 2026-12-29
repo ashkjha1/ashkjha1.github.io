@@ -50,3 +50,13 @@ next-env.d.ts
 /AGENTS.md
 /CLAUDE.md
 /.claude/
+
+# python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# source photos and generated images (the site's copies live in public/ink/)
+/scripts/output/
+/scripts/reference-image/
