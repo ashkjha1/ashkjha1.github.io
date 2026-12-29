@@ -4,7 +4,28 @@ import InkHero from "./components/ink/InkHero";
 import InkImage from "./components/ink/InkImage";
 import InkSkills from "./components/ink/InkSkills";
 import ProjectSteps from "./components/ink/ProjectSteps";
+import type { Metadata } from "next";
 import { email, impact, links, projects, resumeHref } from "./data";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Tells search engines who this page is about.
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "Ashish Kumar Jha",
+    url: "https://ashkjha1.github.io/",
+    image: "https://ashkjha1.github.io/opengraph-image.jpg",
+    jobTitle: "AI & Data Solutions Engineer",
+    worksFor: { "@type": "Organization", name: "Concentrix" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Dr. A.P.J. Abdul Kalam Technical University" },
+    address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
+    knowsAbout: ["Generative AI", "Agentic AI", "Retrieval-Augmented Generation"],
+    sameAs: links.map((l) => l.href),
+  },
+};
 
 // Clickable walkthroughs, in the same order as the projects in data.ts.
 const steps = [
@@ -29,6 +50,7 @@ const button = "flex min-h-12 items-center border-2 px-4 text-base font-bold";
 export default function Home() {
   return (
     <div className="ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
       <InkHero>
         <p className="flex items-center gap-2.5 text-[0.9375rem] font-bold">
           <span aria-hidden="true" className="size-2 rounded-full bg-[var(--ink-red)]" />

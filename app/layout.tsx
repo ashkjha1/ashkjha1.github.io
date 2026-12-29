@@ -7,6 +7,8 @@ import { links } from "./data";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ashkjha1.github.io"),
+  // Proves ownership to Google Search Console; it must stay in place.
+  verification: { google: "V_A6J2EFLFNaQYxppMaP6w3v1lRqu8Wj0-AljhzAAd0" },
   title: {
     default: "Ashish Kumar Jha | AI Engineer",
     template: "%s | Ashish Kumar Jha",
@@ -24,7 +26,8 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `var t="light";try{if(localStorage.getItem("theme")==="dark")t="dark"}catch(e){}document.documentElement.dataset.theme=t`;
+// The visitor's own choice wins; otherwise follow the device setting.
+const themeScript = `var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -39,13 +42,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="font-sans">
         <div className="shell mx-auto flex min-h-screen max-w-[1200px] flex-col gap-16 px-5 pb-10 pt-6 md:gap-[72px]">
+          <a href="#content" className="skip-link">Skip to content</a>
           <Nav />
-          <main className="flex flex-1 flex-col gap-[72px]">{children}</main>
+          <main id="content" className="flex flex-1 flex-col gap-[72px]">{children}</main>
           <footer className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-mu">
             <span>© {new Date().getFullYear()} Ashish Kumar Jha</span>
             <div className="flex gap-5">
               {links.map((l) => (
-                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-ac">
+                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 min-w-8 items-center justify-center hover:text-ac">
                   {l.label}
                 </a>
               ))}
