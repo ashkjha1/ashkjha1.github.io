@@ -27,7 +27,6 @@ export const impact = [
 export const projects = [
   {
     title: "Agentic RAG System",
-    badge: null,
     summary: "A grounded retrieval pipeline with multi-agent workflows for data synthesis and report generation.",
     points: [
       "Reduced hallucinations by 30% with semantic chunking and query transformation",
@@ -40,7 +39,6 @@ export const projects = [
   },
   {
     title: "AI Retouch for jewelry",
-    badge: "Personal project",
     summary: "An image pipeline that replaces manual touch-up of jewelry photos with repeatable, batch-driven generation.",
     points: [
       "ComfyUI pipeline using Flux and Qwen-Image",

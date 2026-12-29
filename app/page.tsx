@@ -86,7 +86,6 @@ export default function Home() {
           {projects.map((p, i) => (
             <article key={p.title} className="flex flex-col gap-4 border-t-4 border-[var(--ink)] pt-5">
               <h3 className="ink-brush text-[1.75rem] leading-tight">{p.title}</h3>
-              {p.badge && <p className="text-[0.9375rem] font-bold text-[var(--ink-red)]">{p.badge}</p>}
               <p>{p.summary}</p>
               <ProjectSteps steps={steps[i]} />
               <details>
