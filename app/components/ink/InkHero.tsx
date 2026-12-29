@@ -41,6 +41,7 @@ export default function InkHero({ children }: { children: ReactNode }) {
       <div className="ink-art">
         <InkImage
           name="hero"
+          phone="(max-width: 700px) and (orientation: portrait)"
           fetchPriority="high"
           alt="Ink painting of Ashish in glasses and a navy polo, beside a koi, a red brush circle, bamboo, a sword, books and a city skyline"
         />

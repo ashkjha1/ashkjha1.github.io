@@ -48,6 +48,7 @@ html { font-size: clamp(16px, 0.55vw + 7px, 30px); }
 .ink-band { position: relative; margin-top: 48px; background: var(--band); color: #f4f0e7; }
 .ink-band > * { position: relative; }
 .ink-band::before { content: ""; position: absolute; inset: 0; background: url("/ink/path.webp") right center / cover; filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .22; }
+@media (max-width: 700px) { .ink-band::before { background-image: url("/ink/path-sm.webp"); } }
 .ink-band::after { content: ""; position: absolute; left: 0; bottom: 100%; width: 100%; height: 48px; background: var(--band);
   clip-path: polygon(0 62%, 6% 75%, 10% 38%, 15% 70%, 23% 58%, 28% 83%, 36% 46%, 41% 69%, 49% 79%, 55% 25%, 58% 67%, 67% 54%, 72% 88%, 78% 42%, 84% 71%, 92% 50%, 96% 75%, 100% 29%, 100% 100%, 0 100%); }
 

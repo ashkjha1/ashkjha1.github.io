@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { education, experience } from "../../data";
 
+// Newest first: current job, earlier jobs, then education.
 const stages = [
+  ...experience.map((e) => ({ dates: e.dates, name: e.company, role: e.role, points: e.points.slice(0, 3), more: e.points.slice(3) })),
   { ...education, more: [] as string[] },
-  ...[...experience].reverse().map((e) => ({ dates: e.dates, name: e.company, role: e.role, points: e.points.slice(0, 3), more: e.points.slice(3) })),
 ];
 
 export default function CareerPath() {
-  const [selected, setSelected] = useState(stages.length - 1);
+  const [selected, setSelected] = useState(0);
   const now = stages[selected];
   return (
     <>

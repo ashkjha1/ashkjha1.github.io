@@ -74,7 +74,7 @@ export default function Home() {
       </section>
 
       <section id="about" aria-label="Career path">
-        <Scene image="path" mark="道" title="The path so far" line="From circuits to data to AI systems." />
+        <Scene image="path" mark="道" title="The path so far" line="AI systems today, with data and electronics before that." />
         <div className="ink-body ink-two">
           <CareerPath />
         </div>

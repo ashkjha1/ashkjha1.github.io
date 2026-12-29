@@ -101,7 +101,7 @@ export const certifications = [
 
 export const education = {
   dates: "2017 – 2021",
-  name: "Electronics",
-  role: "B.Tech in Electronics and Communication, AKTU",
+  name: "B.Tech, Electronics & Communication",
+  role: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
   points: ["CGPA 8.14.", "Interned in design and verification using Verilog at Entuple Technologies."],
 };
