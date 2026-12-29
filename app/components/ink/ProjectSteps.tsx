@@ -8,7 +8,7 @@ export default function ProjectSteps({ steps }: { steps: readonly (readonly [lab
     <>
       <div className="flex flex-wrap gap-2">
         {steps.map(([label], i) => (
-          <button key={label} type="button" onClick={() => setSelected(i)} aria-pressed={i === selected} className="ink-chip text-[15px]">
+          <button key={label} type="button" onClick={() => setSelected(i)} aria-pressed={i === selected} className="ink-chip text-[0.9375rem]">
             {label}
           </button>
         ))}

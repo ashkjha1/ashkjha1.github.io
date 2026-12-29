@@ -22,13 +22,13 @@ export default function CareerPath() {
             aria-pressed={i === selected}
             className="ink-stage"
           >
-            <span className="block text-[22px] font-bold">{s.name}</span>
-            <span className="block text-[15px]">{s.dates}</span>
+            <span className="block text-[1.375rem] font-bold">{s.name}</span>
+            <span className="block text-[0.9375rem]">{s.dates}</span>
           </button>
         ))}
       </div>
       <div aria-live="polite" className="flex flex-col gap-3.5">
-        <h3 className="text-[26px] font-bold leading-snug">{now.role}</h3>
+        <h3 className="text-[1.625rem] font-bold leading-snug">{now.role}</h3>
         {now.points.map((p) => (
           <p key={p} className="border-b border-[var(--ln)] pb-3.5">{p}</p>
         ))}

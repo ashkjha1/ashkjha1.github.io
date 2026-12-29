@@ -17,7 +17,7 @@ export function Scene({ image, mark, title, line }: { image: string; mark: strin
           <div className="flex items-end gap-4">
             <span aria-hidden="true" lang="ja" className="ink-mark">{mark}</span>
             <div>
-              <h2 className="ink-brush text-[40px] leading-tight">{title}</h2>
+              <h2 className="ink-brush text-[2.5rem] leading-tight">{title}</h2>
               <Brush color="var(--ink)" width={180} />
             </div>
           </div>

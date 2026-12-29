@@ -36,7 +36,7 @@ export default function Home() {
   return (
     <div className={`ink ${marker.variable} ${kanji.variable} ${gothic.variable}`}>
       <InkHero>
-        <p className="flex items-center gap-2.5 text-[15px] font-bold">
+        <p className="flex items-center gap-2.5 text-[0.9375rem] font-bold">
           <span aria-hidden="true" className="size-2 rounded-full bg-[var(--ink-red)]" />
           Open to new roles · India, remote or abroad
         </p>
@@ -50,9 +50,9 @@ export default function Home() {
           Focus. Build. <span className="text-[var(--ink-red)]">Elevate.</span>
         </p>
         <div className="flex items-center gap-4">
-          <span aria-hidden="true" lang="ja" className="ink-mark whitespace-nowrap !text-[56px]">改善</span>
+          <span aria-hidden="true" lang="ja" className="ink-mark whitespace-nowrap !text-[3.5rem]">改善</span>
           <p className="border-l-[3px] border-[var(--ink)] pl-4 leading-snug">
-            <strong className="ink-brush block text-[26px] font-normal">Kaizen</strong>
+            <strong className="ink-brush block text-[1.625rem] font-normal">Kaizen</strong>
             A little better, every day.
           </p>
         </div>
@@ -68,12 +68,12 @@ export default function Home() {
       </InkHero>
 
       <section aria-label="Impact at work" className="ink-band">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8 px-6 py-11">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-8 px-[5%] py-11">
           {impact.map((m) => (
             <div key={m.title}>
               <div className="ink-brush text-5xl text-[#ff7a68]">{m.value}</div>
               <div className="font-bold">{m.title}</div>
-              <div className="text-[15px] text-[#c9c7d0]">{m.detail}</div>
+              <div className="text-[0.9375rem] text-[#c9c7d0]">{m.detail}</div>
             </div>
           ))}
         </div>
@@ -91,8 +91,8 @@ export default function Home() {
         <div className="ink-body ink-two">
           {projects.map((p, i) => (
             <article key={p.title} className="flex flex-col gap-4 border-t-4 border-[var(--ink)] pt-5">
-              <h3 className="ink-brush text-[28px] leading-tight">{p.title}</h3>
-              {p.badge && <p className="text-[15px] font-bold text-[var(--ink-red)]">{p.badge}</p>}
+              <h3 className="ink-brush text-[1.75rem] leading-tight">{p.title}</h3>
+              {p.badge && <p className="text-[0.9375rem] font-bold text-[var(--ink-red)]">{p.badge}</p>}
               <p>{p.summary}</p>
               <ProjectSteps steps={steps[i]} />
               <details>
@@ -103,7 +103,7 @@ export default function Home() {
                   ))}
                 </ul>
               </details>
-              <p className="text-[15px] text-[var(--ink-soft)]">{p.stack}</p>
+              <p className="text-[0.9375rem] text-[var(--ink-soft)]">{p.stack}</p>
             </article>
           ))}
         </div>
@@ -119,13 +119,13 @@ export default function Home() {
       <section id="contact" aria-label="Contact" className="ink-finale">
         <InkImage name="talk" className="ink-bg" />
         <div className="ink-over w-full !py-[72px]">
-          <div className="ink-rise flex max-w-[520px] flex-col items-start gap-5">
+          <div className="ink-rise flex max-w-[32.5rem] flex-col items-start gap-5">
             <div className="flex items-center gap-4">
               <span aria-hidden="true" lang="ja" className="ink-mark">話</span>
-              <h2 className="ink-brush text-[40px]">Let&apos;s talk</h2>
+              <h2 className="ink-brush text-[2.5rem]">Let&apos;s talk</h2>
             </div>
             <p>Based in New Delhi. Open to remote and international teams, to relocation within India, and abroad with visa sponsorship.</p>
-            <a href={`mailto:${email}`} className="break-all text-[28px] font-bold underline">{email}</a>
+            <a href={`mailto:${email}`} className="break-all text-[1.75rem] font-bold underline">{email}</a>
             <div className="flex flex-wrap gap-6">
               {links.map((l) => (
                 <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center underline">
