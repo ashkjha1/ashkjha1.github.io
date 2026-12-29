@@ -1,13 +1,12 @@
 /* Ink theme: paper by day, dark ink paper at night. The paper colours match the paintings. */
-:root:has(.ink),
-:root[data-theme="light"]:has(.ink) {
+:root {
   --paper: #f4f0e7; --ink: #161722; --ink-soft: #41424d; --ink-red: #b3261e;
   --bg: var(--paper); --s1: var(--paper); --s2: #e8e2d4; --tx: var(--ink); --mu: var(--ink-soft);
   --ac: var(--ink-red); --btn: var(--ink); --on: var(--paper); --ln: #cfc9bb; --live: var(--ink-red);
   --band: #161722;
   color-scheme: light;
 }
-:root[data-theme="dark"]:has(.ink) {
+:root[data-theme="dark"] {
   --paper: #1f2022; --ink: #ece6d8; --ink-soft: #c4c1b8; --ink-red: #ff6b57; --band: #121316;
   --s2: #2d2e33; --ln: #46474d;
   color-scheme: dark;
@@ -15,27 +14,25 @@
 :root:not([data-theme="dark"]) img.ink-night,
 :root[data-theme="dark"] img.ink-day { display: none !important; }
 
-/* Let the home page run edge to edge inside the shared layout. */
-.shell:has(.ink) { max-width: none; padding: 0; gap: 0; }
+/* Pages run edge to edge inside the shared layout. */
+.shell { max-width: none; padding: 0; gap: 0; }
 /* A flat header that is part of the page: see-through over the painting, paper once you scroll. */
-.shell:has(.ink) > nav { position: sticky; top: 0; z-index: 50; width: 100%; margin: 0; padding: 12px 5%; border: 0; border-radius: 0; box-shadow: none; background: linear-gradient(var(--paper) 35%, transparent); }
-.shell:has(.ink) > nav[data-scrolled="true"] { background: var(--paper); }
-.shell:has(.ink) .site-tab { text-shadow: 0 0 6px var(--paper), 0 0 12px var(--paper); }
-.shell:has(.ink) .logo-name { font: 400 1.5rem var(--font-marker), cursive; }
-.shell:has(.ink) .logo-prompt, .logo-name { display: none; }
-.shell:has(.ink) .logo-name { display: inline; }
-.shell:has(.ink) .site-tab { border-radius: 0; background: transparent; color: var(--ink); font-size: 1rem; }
-.shell:has(.ink) .site-tab:hover { color: var(--ink-red); }
-.shell:has(.ink) .site-tab[aria-current] { text-decoration: underline 3px var(--ink-red); text-underline-offset: 8px; }
-.shell:has(.ink) > main { gap: 0; }
-.shell:has(.ink) > footer { width: 100%; padding: 16px 5%; }
-.shell:has(.ink) .theme-toggle { border-color: transparent; background: transparent; }
+.shell > nav { position: sticky; top: 0; z-index: 50; width: 100%; margin: 0; padding: 12px 5%; border: 0; border-radius: 0; box-shadow: none; background: linear-gradient(var(--paper) 35%, transparent); }
+.shell > nav[data-scrolled="true"] { background: var(--paper); }
+.shell .site-tab { text-shadow: 0 0 6px var(--paper), 0 0 12px var(--paper); }
+.shell .logo-name { font: 400 1.5rem var(--font-marker), cursive; }
+.shell .site-tab { border-radius: 0; background: transparent; color: var(--ink); font-size: 1rem; }
+.shell .site-tab:hover { color: var(--ink-red); }
+.shell .site-tab[aria-current] { text-decoration: underline 3px var(--ink-red); text-underline-offset: 8px; }
+.shell > main { gap: 0; }
+.shell > footer { width: 100%; padding: 16px 5%; }
+.shell .theme-toggle { border-color: transparent; background: transparent; }
 .ink section[id] { scroll-margin-top: 80px; }
 .ink-more { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--ink-red); text-decoration: underline; }
-@media (prefers-reduced-motion: no-preference) { html:has(.ink) { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Type and spacing grow with the screen: 16px on a laptop, about 21px on a 2560px monitor. */
-html:has(.ink) { font-size: clamp(16px, 0.55vw + 7px, 30px); }
+html { font-size: clamp(16px, 0.55vw + 7px, 30px); }
 .ink { container-type: inline-size; font: 400 1.125rem/1.65 var(--font-gothic), sans-serif; }
 .ink-brush { font-family: var(--font-marker), cursive; }
 .ink-mark { font: 400 5.5rem/1 var(--font-kanji), serif; color: var(--ink-red); }

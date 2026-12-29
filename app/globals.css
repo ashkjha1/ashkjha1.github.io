@@ -1,16 +1,6 @@
 @import "tailwindcss";
 
-:root {
-  --bg: #111013; --s1: #1b1a1e; --s2: #26242b; --tx: #ebe8ef; --mu: #b4aebf;
-  --ac: #cdbdff; --btn: #6d3ff0; --on: #ffffff; --ln: #38343f; --live: #ffb688;
-  color-scheme: dark;
-}
-:root[data-theme="light"] {
-  --bg: #f6f4fa; --s1: #ffffff; --s2: #ebe6f5; --tx: #1b1720; --mu: #57505f;
-  --ac: #5b2bdc; --btn: #5b2bdc; --on: #ffffff; --ln: #ddd6e8; --live: #a34a10;
-  color-scheme: light;
-}
-
+/* Theme colours live in ink.css. */
 @theme inline {
   --color-bg: var(--bg);
   --color-s1: var(--s1);
@@ -22,9 +12,7 @@
   --color-on: var(--on);
   --color-ln: var(--ln);
   --color-live: var(--live);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-gothic), system-ui, sans-serif;
 }
 
 body {

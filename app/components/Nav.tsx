@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Download, FolderKanban, House, Mail, Menu, UserRound, X, Zap } from "lucide-react";
 import { links, resumeHref } from "../data";
-import { marker } from "../fonts";
 
 const tabs = [
   { label: "Home", href: "/", Icon: House },
@@ -24,7 +23,7 @@ function toggleTheme() {
   } catch {}
 }
 
-const round = "flex size-11 cursor-pointer items-center justify-center rounded-full border border-ln bg-s2 transition motion-safe:active:scale-95";
+const round = "flex size-11 cursor-pointer items-center justify-center border-2 border-tx transition motion-safe:active:scale-95";
 
 export default function Nav() {
   const path = usePathname().replace(/(.)\/$/, "$1");
@@ -76,10 +75,9 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <nav ref={nav} aria-label="Primary" data-scrolled={scrolled || open} className={`${marker.variable} rounded-[28px] border border-ln bg-s1 py-1.5 pl-5 pr-2 max-md:sticky max-md:top-3 max-md:z-50 max-md:shadow-lg max-md:shadow-black/10`}>
+    <nav ref={nav} aria-label="Primary" data-scrolled={scrolled || open} className={``}>
       <div className="flex items-center justify-between gap-1">
         <Link href="/" aria-label="Home" onClick={() => setOpenOn(null)} className="flex min-h-11 min-w-11 items-center font-mono text-xl font-medium">
-          <span className="logo-prompt">{">"}<span className="text-ac">_</span></span>
           <span className="logo-name">Ashish</span>
         </Link>
         <div className="flex items-center gap-0.5 max-md:gap-2">
@@ -123,15 +121,15 @@ export default function Nav() {
                 href={href}
                 onClick={() => setOpenOn(null)}
                 aria-current={active === href ? "location" : undefined}
-                className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 font-medium transition ${active === href ? "bg-btn text-on" : "active:bg-s2"}`}
+                className={`ink-brush flex min-h-12 items-center gap-3 px-4 text-lg transition ${active === href ? "text-ac" : "active:bg-s2"}`}
               >
                 <Icon aria-hidden="true" size={20} />
-                {label}
+                <span className={active === href ? "underline decoration-2 underline-offset-[6px]" : ""}>{label}</span>
               </a>
             ))}
           </div>
           <div className="mt-3 flex flex-col gap-1 border-t border-ln pb-2 pt-3">
-            <a href={resumeHref} download onClick={() => setOpenOn(null)} className="flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-ln bg-s2 font-semibold">
+            <a href={resumeHref} download onClick={() => setOpenOn(null)} className="flex min-h-12 items-center justify-center gap-2.5 border-2 border-tx font-bold">
               <Download aria-hidden="true" size={18} /> Download resume
             </a>
             <div className="flex justify-around text-sm text-mu">

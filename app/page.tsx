@@ -1,4 +1,3 @@
-import { Yuji_Syuku, Zen_Kaku_Gothic_New } from "next/font/google";
 import { Brush, Scene } from "./components/ink/Brush";
 import CareerPath from "./components/ink/CareerPath";
 import InkHero from "./components/ink/InkHero";
@@ -6,11 +5,6 @@ import InkImage from "./components/ink/InkImage";
 import InkSkills from "./components/ink/InkSkills";
 import ProjectSteps from "./components/ink/ProjectSteps";
 import { email, impact, links, projects, resumeHref } from "./data";
-import { marker } from "./fonts";
-import "./ink.css";
-
-const kanji = Yuji_Syuku({ variable: "--font-kanji", weight: "400", subsets: ["latin"], preload: false });
-const gothic = Zen_Kaku_Gothic_New({ variable: "--font-gothic", weight: ["400", "700"], subsets: ["latin"] });
 
 // Clickable walkthroughs, in the same order as the projects in data.ts.
 const steps = [
@@ -34,7 +28,7 @@ const button = "flex min-h-12 items-center border-2 px-4 text-base font-bold";
 
 export default function Home() {
   return (
-    <div className={`ink ${marker.variable} ${kanji.variable} ${gothic.variable}`}>
+    <div className="ink">
       <InkHero>
         <p className="flex items-center gap-2.5 text-[0.9375rem] font-bold">
           <span aria-hidden="true" className="size-2 rounded-full bg-[var(--ink-red)]" />
