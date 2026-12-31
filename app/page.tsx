@@ -18,7 +18,7 @@ const profile = {
     name: "Ashish Kumar Jha",
     url: "https://ashkjha1.github.io/",
     image: "https://ashkjha1.github.io/opengraph-image.jpg",
-    jobTitle: "AI & Data Solutions Engineer",
+    jobTitle: "AI Engineer",
     worksFor: { "@type": "Organization", name: "Concentrix" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Dr. A.P.J. Abdul Kalam Technical University" },
     address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
@@ -62,7 +62,8 @@ export default function Home() {
           Kumar Jha
         </h1>
         <Brush width={340} />
-        <p className="ink-brush text-3xl">
+        <p className="ink-brush text-[2.75rem] leading-none text-[var(--ink-red)]">AI Engineer</p>
+        <p className="ink-brush text-2xl">
           Focus. Build. <span className="text-[var(--ink-red)]">Elevate.</span>
         </p>
         <div className="flex items-center gap-4">
@@ -72,7 +73,6 @@ export default function Home() {
             A little better, every day.
           </p>
         </div>
-        <p className="text-2xl font-bold leading-snug">AI &amp; Data Solutions Engineer at Concentrix</p>
         <p className="max-w-[46ch] text-[var(--ink-soft)]">
           I build agentic AI and RAG systems, run open models on GPUs, and take them from a feasibility check to production.
         </p>
